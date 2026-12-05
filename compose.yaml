@@ -21,7 +21,7 @@ services:
       - POST
       - http://bond-pricing-engine:8080/api/v1/bonds/price
       - -H
-      - Content-Type: application/json
+      - "Content-Type: application/json"
       - -d
       - >-
         {"faceValue":1000,"annualCouponRate":0.05,"annualYield":0.05,"issueDate":"2025-01-01","settlementDate":"2025-01-01","maturityDate":"2027-01-01","couponFrequency":1,"dayCountConvention":"ACT_365F"}
