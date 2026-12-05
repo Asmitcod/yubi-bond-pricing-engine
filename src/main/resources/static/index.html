@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="Calculate a bond's clean price, accrued interest, duration and convexity.">
+  <title>Bond calculator — Yubi Engineering Challenge</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Yield home">
+      <span class="brand-mark">Y</span>
+      <span>yield<span class="brand-period">.</span></span>
+    </a>
+    <span class="topbar-label"><span class="live-dot"></span> Bond pricing engine</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">YUBI ENGINEERING CAMPUS CHALLENGE <span>·</span> PROBLEM 01</p>
+      <h1>Know what your<br>bond is <span>worth.</span></h1>
+      <p class="intro-copy">A transparent fixed-rate bond calculator. Change the assumptions and see how price and interest-rate risk respond.</p>
+    </section>
+
+    <section class="calculator" aria-label="Bond price calculator">
+      <form class="inputs" id="pricing-form">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / YOUR ASSUMPTIONS</p>
+            <h2>Bond details</h2>
+          </div>
+          <button class="text-button" type="button" id="reset-button">Reset example ↗</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field field-wide">
+            <span>Face value</span>
+            <span class="input-wrap">            <span class="input-prefix">₹</span><input name="faceValue" type="number" min="0.01" step="any" value="1000" required></span>
+            <small>Principal repaid at maturity</small>
+          </label>
+          <label class="field">
+            <span>Annual coupon</span>
+            <span class="input-wrap"><input name="annualCouponRate" type="number" min="0" step="any" value="5" required><span class="input-suffix">%</span></span>
+            <small>Enter 5 for 5%</small>
+          </label>
+          <label class="field">
+            <span>Annual yield</span>
+            <span class="input-wrap"><input name="annualYield" type="number" step="any" value="4.5" required><span class="input-suffix">%</span></span>
+            <small>Enter 4.5 for 4.5%</small>
+          </label>
+          <label class="field">
+            <span>Issue date</span>
+            <input name="issueDate" type="date" value="2024-01-01" required>
+          </label>
+          <label class="field">
+            <span>Settlement date</span>
+            <input name="settlementDate" type="date" value="2025-01-01" required>
+            <small>The date you buy the bond</small>
+          </label>
+          <label class="field">
+            <span>Maturity date</span>
+            <input name="maturityDate" type="date" value="2030-01-01" required>
+          </label>
+          <label class="field">
+            <span>Coupon frequency</span>
+            <select name="couponFrequency">
+              <option value="1">Annual</option>
+              <option value="2" selected>Semi-annual</option>
+              <option value="4">Quarterly</option>
+              <option value="12">Monthly</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Day-count convention</span>
+            <select name="dayCountConvention">
+              <option value="ACT_365F">Actual / 365 Fixed</option>
+              <option value="ACT_ACT_ISDA">Actual / Actual ISDA</option>
+              <option value="THIRTY_360_US">30 / 360 US</option>
+            </select>
+            <small>The calendar rule used to calculate interest</small>
+          </label>
+        </div>
+        <button class="calculate-button" type="submit"><span>Calculate bond price</span><span aria-hidden="true">→</span></button>
+        <p class="form-note">Your calculations run locally on this app. No account needed.</p>
+      </form>
+
+      <section class="results" aria-live="polite" aria-label="Pricing results">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / YOUR VALUATION</p>
+            <h2>Price &amp; risk</h2>
+          </div>
+          <span class="result-badge" id="result-badge"><span class="live-dot"></span> Example</span>
+        </div>
+
+        <div id="result-content" class="result-content">
+          <div class="price-label">CLEAN PRICE <span>· excl. accrued interest</span></div>
+          <p class="main-price" id="clean-price">—</p>
+          <p class="price-caption">per <span id="face-value-caption">$1,000</span> face value</p>
+          <div class="result-divider"></div>
+          <div class="metric-row"><span>Dirty price</span><strong id="dirty-price">—</strong></div>
+          <div class="metric-row"><span>Accrued interest</span><strong id="accrued-interest">—</strong></div>
+          <div class="result-divider"></div>
+          <p class="risk-heading">INTEREST-RATE RISK</p>
+          <div class="risk-grid">
+            <div class="risk-card"><span>Macaulay duration</span><strong id="macaulay-duration">—</strong><small>years</small></div>
+            <div class="risk-card"><span>Modified duration</span><strong id="modified-duration">—</strong><small>years</small></div>
+          </div>
+          <div class="metric-row convexity-row"><span>Convexity</span><strong id="convexity">—</strong></div>
+        </div>
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+        <div class="result-footnote">Illustrative fixed-rate bond valuation. Not investment advice or a market quote.</div>
+      </section>
+    </section>
+
+    <section class="how-it-works">
+      <p class="eyebrow">BUILT FOR CLARITY</p>
+      <div class="how-grid">
+        <article><span class="step-number">01</span><h3>Enter the terms</h3><p>Set the coupon, yield, dates and conventions for your bond.</p></article>
+        <article><span class="step-number">02</span><h3>Discount each payment</h3><p>Future coupon and principal payments are discounted at your yield.</p></article>
+        <article><span class="step-number">03</span><h3>Understand the risk</h3><p>See accrued interest, duration and convexity beside your price.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>YIELD<span class="brand-period">.</span> / YUBI ENGINEERING CHALLENGE</span><span>Deterministic pricing · Explicit assumptions</span></footer>
+</body>
+</html>

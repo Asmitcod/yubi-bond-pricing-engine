@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: yubi-bond-pricing-engine
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContextPath: .
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true

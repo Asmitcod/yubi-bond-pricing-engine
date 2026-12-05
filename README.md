@@ -1,16 +1,33 @@
-# Yubi Bond Pricing Engine
+# Yield — Yubi Bond Pricing Engine
 
-An auditable, deterministic bond-pricing REST service for Yubi Engineering Campus Challenge **Problem 1: High-Precision Bond Pricing Engine**. It calculates dirty and clean prices, accrued interest, Macaulay and modified duration, and convexity from an explicit settlement date, coupon frequency, and day-count convention.
+An auditable, deterministic bond-pricing calculator for Yubi Engineering Campus Challenge **Problem 1: High-Precision Bond Pricing Engine**. Enter bond terms in the web page to calculate dirty and clean prices, accrued interest, Macaulay and modified duration, and convexity.
 
 ## Run
 
-With Docker and Docker Compose installed:
+With Docker Desktop running and Docker Compose installed:
 
 ```shell
 docker compose up --build
 ```
 
-This builds and starts the API, then sends a sample pricing request and prints the JSON response. The API listens on `http://localhost:8080`. To run the tests locally, install JDK 21 and Maven 3.9.9, then run `mvn test`.
+Open `http://localhost:8080` for the calculator. Compose also sends a sample API request and prints its JSON response. To run the tests locally, install JDK 21 and Maven 3.9.9, then run `mvn test`.
+
+### Run without Docker
+
+Install JDK 21 and Maven 3.9.9, then run:
+
+```shell
+mvn spring-boot:run
+```
+
+Open `http://localhost:8080`. Alternatively, build with `mvn package` and run `java -jar target/bond-pricing-engine-0.1.0.jar`.
+
+### Deploy a shareable website
+
+1. Sign in to [Render](https://render.com/) with GitHub.
+2. Select **New + → Blueprint** and choose `Asmitcod/yubi-bond-pricing-engine`.
+3. Confirm creation of the `yubi-bond-pricing-engine` web service. Render reads `render.yaml` and builds the included Dockerfile; no environment variables are required.
+4. Open the Render URL it provides. The calculator and pricing API are served together. The free instance may take a minute to wake up after being idle.
 
 ## Example
 
@@ -44,9 +61,10 @@ where \(y\) is the annual nominal yield, \(f\) is coupon frequency, and \(\tau_i
 ## Project layout
 
 - `src/main/java`: Spring Boot API, input validation, pricing service, and day-count implementation.
+- `src/main/resources/static`: responsive bond calculator served from the app homepage.
 - `src/test/java`: unit, edge-case, and HTTP integration tests.
 - `SUBMISSION.md`: challenge write-up, candidate fields to complete, and AI assistance audit.
-- `Dockerfile` and `compose.yaml`: reproducible container build and one-command run.
+- `Dockerfile`, `compose.yaml`, and `render.yaml`: container build, local run, and Render deployment configuration.
 
 ## Scope and assumptions
 

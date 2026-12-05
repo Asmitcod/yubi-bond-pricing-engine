@@ -13,7 +13,7 @@ The implementation targets a clear, testable pricing core rather than market-dat
 
 ## 3. User Interface
 
-The interface is an HTTP JSON API: `POST /api/v1/bonds/price`. A separate UI is unnecessary for this engine-focused problem; the README includes a runnable request.
+The responsive calculator lets users enter bond terms and immediately see clean price, dirty price, accrued interest, duration, and convexity. The same pricing model is available to other systems as `POST /api/v1/bonds/price`.
 
 ## 4. System Architecture and Technical Approach
 
