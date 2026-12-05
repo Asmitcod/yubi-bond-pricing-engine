@@ -1,12 +1,5 @@
 # Problem 1 — High-Precision Bond Pricing Engine
 
-**Candidate Name:** [Full name]
-
-**Institution & Roll Identifier:** [VIT | college roll number]
-
-**GitHub Repository Link:** https://github.com/Asmitcod/yubi-bond-pricing-engine
-
-**Target Commit Hash:** [Fill with the frozen commit SHA at submission]
 
 ## 1. Problem Definition
 
