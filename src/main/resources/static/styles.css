@@ -129,6 +129,10 @@ h2 { margin: 6px 0 0; font-family: var(--display); font-size: 21px; font-weight:
 .calculate-button:disabled { opacity: .7; cursor: wait; transform: none; }
 .calculate-button > span:last-child { font-size: 20px; }
 .form-note { margin: 11px 0 0; color: #78857c; text-align: center; font-size: 10px; }
+.demand-fieldset { min-width: 0; margin: 20px 0 0; padding: 14px 12px 10px; border: 1px solid var(--border); border-radius: 5px; }
+.demand-fieldset legend { padding: 0 5px; color: var(--green); font: 10px var(--mono); letter-spacing: .3px; }
+.demand-fieldset > p { margin: 0 0 12px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.demand-grid { gap: 12px; }
 .result-badge { padding: 6px 9px; display: flex; align-items: center; gap: 7px; border: 1px solid #344139; border-radius: 20px; color: #bdc9c0; font: 10px var(--mono); }
 .result-badge .live-dot { width: 6px; height: 6px; }
 .price-label { margin-top: 7px; color: var(--green); font: 10px var(--mono); letter-spacing: .8px; }
@@ -145,6 +149,11 @@ h2 { margin: 6px 0 0; font-family: var(--display); font-size: 21px; font-weight:
 .risk-card strong { display: block; margin: 8px 0 2px; color: var(--text); font: 17px var(--mono); }
 .risk-card small { color: #7d897f; }
 .convexity-row { margin-bottom: 0; }
+.demand-box { margin-top: 20px; padding: 12px; border: 1px solid var(--border); border-radius: 5px; background: rgb(203 242 122 / 3%); }
+.demand-box .risk-heading { margin-bottom: 13px; }
+.demand-box .metric-row { margin: 10px 0; }
+.demand-box .metric-row:last-of-type { margin-bottom: 0; }
+.demand-caption { margin: 10px 0 0; color: #7e8b81; font-size: 10px; line-height: 1.5; }
 .result-footnote { margin-top: auto; padding-top: 22px; color: #7e8b81; font-size: 10px; line-height: 1.6; }
 .error-message { margin-top: 16px; padding: 12px; border: 1px solid #875b4e; border-radius: 5px; background: #30211d; color: #ffc0a9; font-size: 12px; line-height: 1.5; }
 [hidden] { display: none !important; }

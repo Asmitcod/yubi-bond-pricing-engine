@@ -83,6 +83,21 @@
             <small>The calendar rule used to calculate interest</small>
           </label>
         </div>
+        <fieldset class="demand-fieldset">
+          <legend>Optional demand scenario</legend>
+          <p>Assume a constant-elasticity demand curve to estimate how demand responds to a price move.</p>
+          <div class="field-grid demand-grid">
+            <label class="field">
+              <span>Price change</span>
+              <span class="input-wrap"><input name="priceChangePercent" type="number" min="-99.99" step="any" value="1" required><span class="input-suffix">%</span></span>
+            </label>
+            <label class="field">
+              <span>Price elasticity</span>
+              <input name="priceElasticity" type="number" step="any" value="-1.2" required>
+              <small>Negative means demand falls as price rises</small>
+            </label>
+          </div>
+        </fieldset>
         <button class="calculate-button" type="submit"><span>Calculate bond price</span><span aria-hidden="true">→</span></button>
         <p class="form-note">Your calculations run locally on this app. No account needed.</p>
       </form>
@@ -110,8 +125,15 @@
             <div class="risk-card"><span>Modified duration</span><strong id="modified-duration">—</strong><small>years</small></div>
           </div>
           <div class="metric-row convexity-row"><span>Convexity</span><strong id="convexity">—</strong></div>
+          <div class="demand-box">
+            <p class="risk-heading">CONSTANT-ELASTICITY SCENARIO</p>
+            <div class="metric-row"><span>Price after shock</span><strong id="shocked-price">—</strong></div>
+            <div class="metric-row"><span>Estimated demand change</span><strong id="demand-change">—</strong></div>
+            <p class="demand-caption" id="demand-caption">Illustrative scenario, not a demand forecast.</p>
+          </div>
         </div>
         <div class="error-message" id="error-message" role="alert" hidden></div>
+        <div class="error-message" id="demand-error" role="alert" hidden></div>
         <div class="result-footnote">Illustrative fixed-rate bond valuation. Not investment advice or a market quote.</div>
       </section>
     </section>

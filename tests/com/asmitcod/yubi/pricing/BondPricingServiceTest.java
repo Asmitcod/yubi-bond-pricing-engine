@@ -28,6 +28,15 @@ class BondPricingServiceTest {
     }
 
     @Test
+    void paysContractualAnnualCouponWithoutLeapYearOverpayment() {
+        BondPriceResponse result = pricingService.price(request(
+                "1000", "0.05", "0", "2024-01-01", "2024-01-01", "2025-01-01", 1,
+                DayCountConvention.ACT_365F));
+
+        assertEquals(0, result.dirtyPrice().compareTo(new BigDecimal("1050.0000000000")));
+    }
+
+    @Test
     void calculatesAccruedInterestFromPreviousCouponBoundary() {
         BondPriceResponse result = pricingService.price(request(
                 "1000", "0.05", "0.05", "2025-01-01", "2025-07-01", "2026-01-01", 1,

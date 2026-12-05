@@ -31,13 +31,19 @@ public class BondPricingService {
         BigDecimal durationNumerator = BigDecimal.ZERO;
         BigDecimal convexityNumerator = BigDecimal.ZERO;
         LocalDate previousCouponDate = request.issueDate();
-        LocalDate previousPaymentDate = request.issueDate();
 
-        for (LocalDate paymentDate : paymentDates) {
+        for (int index = 0; index < paymentDates.size(); index++) {
+            LocalDate paymentDate = paymentDates.get(index);
             BigDecimal coupon = request.faceValue()
                     .multiply(request.annualCouponRate(), CALCULATION_CONTEXT)
-                    .multiply(BigDecimal.valueOf(DayCount.yearFraction(
-                            previousPaymentDate, paymentDate, request.dayCountConvention())), CALCULATION_CONTEXT);
+                    .divide(BigDecimal.valueOf(frequency), CALCULATION_CONTEXT);
+            if (index == 0 && !request.issueDate().plusMonths(monthsPerPeriod).equals(paymentDate)) {
+                coupon = request.faceValue()
+                        .multiply(request.annualCouponRate(), CALCULATION_CONTEXT)
+                        .multiply(BigDecimal.valueOf(DayCount.yearFraction(
+                                request.issueDate(), paymentDate, request.dayCountConvention())),
+                                CALCULATION_CONTEXT);
+            }
 
             if (paymentDate.isAfter(request.settlementDate())) {
                 double timeToPayment = DayCount.yearFraction(
@@ -72,7 +78,6 @@ public class BondPricingService {
             if (!paymentDate.isAfter(request.settlementDate())) {
                 previousCouponDate = paymentDate;
             }
-            previousPaymentDate = paymentDate;
         }
 
         BigDecimal accruedInterest = request.faceValue()

@@ -84,4 +84,22 @@ class BondPricingControllerTest {
                         .content(request))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void returnsDemandSensitivityForConstantElasticityScenario() throws Exception {
+        String request = """
+                {
+                  "basePrice": 1000,
+                  "priceChangePercent": 1,
+                  "priceElasticity": -1.2
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/bonds/demand-sensitivity")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.shockedPrice").value(1010.0))
+                .andExpect(jsonPath("$.estimatedDemandChangePercent").value(-1.1869393368));
+    }
 }
