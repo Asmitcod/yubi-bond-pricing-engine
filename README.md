@@ -1,4 +1,4 @@
-# Yield — Yubi Bond Pricing Engine
+# Yield — Yubi Bond Pricing Engine by Asmit 23brs1027
 
 An auditable, deterministic bond-pricing calculator for Yubi Engineering Campus Challenge **Problem 1: High-Precision Bond Pricing Engine**. Enter bond terms in the web page to calculate dirty and clean prices, accrued interest, Macaulay and modified duration, and convexity.
 
