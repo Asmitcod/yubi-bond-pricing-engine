@@ -1,0 +1,27 @@
+services:
+  bond-pricing-engine:
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+  sample-request:
+    image: curlimages/curl:8.12.1
+    depends_on:
+      - bond-pricing-engine
+    command:
+      - --retry
+      - "30"
+      - --retry-connrefused
+      - --retry-delay
+      - "2"
+      - --fail
+      - --show-error
+      - --silent
+      - -X
+      - POST
+      - http://bond-pricing-engine:8080/api/v1/bonds/price
+      - -H
+      - Content-Type: application/json
+      - -d
+      - >-
+        {"faceValue":1000,"annualCouponRate":0.05,"annualYield":0.05,"issueDate":"2025-01-01","settlementDate":"2025-01-01","maturityDate":"2027-01-01","couponFrequency":1,"dayCountConvention":"ACT_365F"}
